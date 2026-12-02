@@ -2,6 +2,20 @@
 
 All notable plugin changes are recorded here.
 
+## [0.17.0] - 2026-12-02
+
+### Added
+
+- Switch the "Notes in lead card" toolkit feature on or off for an assistant:
+  `assistant_toggle_client_notes` (Sales, configuration), the same toggle as on
+  the assistant's configuration page. When it is on, the assistant can add a
+  note to the lead card, and an operator handover with a reason saves that
+  summary as a note. Existing notes are never overwritten.
+
+### Changed
+
+- Sales 192 -> 193, bundled 247 -> 248; operation maps regenerated.
+
 ## [0.16.0] - 2026-11-17
 
 ### Added
