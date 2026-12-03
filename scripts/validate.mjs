@@ -229,7 +229,7 @@ for (const name of notServed) {
   if (operationNames.has(name)) fail(`${name} must not be part of the plugin contract`);
 }
 for (const [platform, platformContract] of Object.entries(contract.operations)) {
-  if (platformContract.riskClasses.generation.length !== 0) {
+  if ((platformContract.riskClasses?.generation?.length ?? 0) !== 0) {
     fail(`${platform} must not carry a generation tool`);
   }
 }
