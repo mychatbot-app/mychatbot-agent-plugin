@@ -62,7 +62,7 @@
   "operations": {
     "sales": {
       "server": "sales",
-      "catalogSize": 192,
+      "catalogSize": 193,
       "riskClasses": {
         "read": [
           "list_assistants", "get_assistant", "assistant_list_skills",
@@ -94,8 +94,9 @@
         ],
         "configuration": [
           "assistant_create", "assistant_clone", "assistant_create_skill", "update_website_assistant",
-          "assistant_toggle_contact_details", "assistant_toggle_client_context",
-          "assistant_toggle_strip_kb_history", "label_create", "pipeline_create",
+          "assistant_toggle_contact_details", "assistant_toggle_client_notes",
+          "assistant_toggle_client_context", "assistant_toggle_strip_kb_history",
+          "label_create", "pipeline_create",
           "pipeline_update", "funnel_status_create", "follow_up_create",
           "create_faq_knowledge_base", "add_website_knowledge",
           "create_product_feed_integration", "create_product_yaml",
