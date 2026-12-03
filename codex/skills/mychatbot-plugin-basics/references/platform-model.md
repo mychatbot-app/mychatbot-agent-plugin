@@ -28,9 +28,10 @@ agent is provided through Business Knowledge.
 
 ## UGC
 
-Use for account-owned media generation, social posting or scheduling, social
-analytics, and ad reporting. Generation and publication are separate stages:
-generated media is not automatically approved for a live account.
+Use for social posting or scheduling, social analytics, and ad reporting.
+Drafting and publication are separate stages: a drafted post is not
+automatically approved for a live account. Media generation is not part of the
+plugin; a post uses media the owner supplies.
 
 ## Catalog-scoped Product MCP
 
@@ -51,4 +52,4 @@ Choose based on who performs the work:
   to the Agents Platform.
 - A catalog or FAQ can be owned by Sales and attached to Agents as Business
   Knowledge; do not recreate it merely to cross the platform boundary.
-- Media generation, social publication, analytics, and ads belong to UGC.
+- Social publication, analytics, and ads belong to UGC.

@@ -26,7 +26,7 @@ their catalogs:
   conversations, pipelines, orders, outreach, test chats, evals, and usage.
 - **Agents:** agents, skills, connectors, Business Knowledge, routines,
   schedules, triggers, validation, readiness, and previews.
-- **UGC:** media generation, social publishing, analytics, and ads.
+- **UGC:** social publishing, analytics, and ads.
 - **Docs:** public, read-only MyChatBot documentation.
 
 The browser Claude connector is not used as an MCP tool gateway. Browser signup
@@ -77,10 +77,12 @@ thread. See [the Codex source-install guide](docs/codex-install.md).
 ## Operating boundary
 
 - A general audit reads configuration metadata, not customer records or messages.
-- Configuration, private tests, billed generation, activation, customer
+- Configuration, private tests, activation, customer
   communication, publication, replacement, and deletion are separate approval stages.
 - Runtime MCP schemas and fresh account state are authoritative.
 - Installing or authenticating the plugin does not authorize an account change.
+- The plugin does not generate images, video, audio, or speech, and it does not
+  place phone calls. Those stay in the MyChatBot dashboard.
 
 MyChatBot's [privacy policy](https://mychatbot.app/legal/privacy-policy) applies
 to hosted services. See [SECURITY.md](SECURITY.md) for authentication handling

@@ -39,7 +39,7 @@ handshake.
 
 UGC is not part of a normal account setup audit. When explicitly in scope, use
 only targeted reads such as `list_accounts`, `get_posting_frequency`, or
-`list_ad_accounts`; do not generate or publish.
+`list_ad_accounts`; do not publish.
 
 ## Report
 

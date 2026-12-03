@@ -52,7 +52,7 @@ test("both hosts cover every recurring integrator job family", () => {
     expectTerms(host, "outreach-and-followups", ["follow-up", "one recipient", "campaign", "pausing", "resuming", "schedule_message"]);
     expectTerms(host, "routines-and-automations", ["routines", "schedules", "triggers", "lead forms", "follow-up", "update_integration_trigger"]);
     expectTerms(host, "test-and-evaluate", ["test_chat", "eval", "regression", "tool-call"]);
-    expectTerms(host, "content-and-publishing", ["generate", "publish", "schedule", "analytics", "ads"]);
+    expectTerms(host, "content-and-publishing", ["does not generate", "publish", "schedule", "analytics", "ads"]);
     expectTerms(host, "build-agent-system", ["get_routine_session_history", "customer inputs"]);
     expectTerms(host, "sell-shopify-store", ["products.json", "create_product_feed_integration", "autoupdate_interval_hours", "get_integration", "test_chat_get_history", "checkout link", "conversion summary"]);
     expectTerms(host, "business-knowledge", ["shopify", "sell-shopify-store"]);
@@ -109,7 +109,7 @@ test("behavior regressions have explicit workflow guardrails", () => {
     expectTerms(host, "outreach-and-followups", ["exact time and timezone", "schedule_message"]);
     expectTerms(host, "routines-and-automations", ["label the yaml as a draft", "separate approval"]);
     expectTerms(host, "test-and-evaluate", ["regression eval", "saved eval scenarios"]);
-    expectTerms(host, "content-and-publishing", ["get_best_times_to_post", "before the exact model"]);
+    expectTerms(host, "content-and-publishing", ["get_best_times_to_post", "it is not approval to publish", "ask the owner for the hosted url"]);
     expectTerms(host, "sell-shopify-store", [
       "not a MyChatBot MCP operation, so never call it",
       "password-protected",

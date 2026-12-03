@@ -86,7 +86,6 @@ for (const risk of [
   "configuration",
   "customer_data_write",
   "test",
-  "generation",
   "activation",
   "external_action",
   "destructive",

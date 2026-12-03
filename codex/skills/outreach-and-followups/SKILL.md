@@ -49,7 +49,8 @@ attached to an assistant.
 Resolve the recipient ID from `list_clients` or `get_client`, the assistant from
 `list_assistants`, and an active channel from `list_channels`. Show the exact
 recipient, channel, sender identity, message, and attachments. Call
-`send_one_off_message` or `outbound_call` only after explicit approval.
+`send_one_off_message` only after explicit approval. The plugin does not place
+phone calls; calling stays in the MyChatBot dashboard.
 
 `schedule_message` is also a real customer contact action. Show and obtain
 explicit approval for the exact recipient, channel, sender identity, content,

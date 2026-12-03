@@ -85,7 +85,7 @@ The plugin provides focused skills for:
 - outreach and follow-ups;
 - routines and automations;
 - private testing and evals;
-- content generation, publishing, analytics, and ads.
+- content publishing, analytics, and ads.
 
 Each skill names the direct operations and required ordering. The common skill
 explains platform ownership, OAuth, approval boundaries, fresh reads, ID
