@@ -2,6 +2,24 @@
 
 All notable plugin changes are recorded here.
 
+## [0.17.1] - 2026-12-03
+
+### Removed
+
+- The plugin no longer carries the media generation tools (`generate_media`,
+  `get_media_task`, `tts`, `list_models`) or the calling tool (`outbound_call`).
+  The plugin is for account setup and operations: it does not generate images,
+  video, audio, or speech, and it does not place phone calls. Those stay in the
+  MyChatBot dashboard. The bundled MyChatBot connection no longer lists these
+  tools.
+
+### Changed
+
+- `content-and-publishing` now covers publishing and scheduling posts with media
+  the owner supplies, plus analytics and ads. `outreach-and-followups` no longer
+  routes to a calling tool.
+- Sales 193 -> 192, UGC 17 -> 13, bundled 248 -> 243; operation maps regenerated.
+
 ## [0.17.0] - 2026-12-02
 
 ### Added

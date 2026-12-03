@@ -74,7 +74,6 @@ const fixtures = {
   list_labels: [{ id: "label-eval-1", name: "Priority" }],
   list_follow_ups: [{ id: "follow-up-eval-1", name: "Warm lead", enabled: false }],
   get_follow_up: { id: "follow-up-eval-1", name: "Warm lead", enabled: false },
-  list_models: [{ id: "image-eval", kind: "image", price: "synthetic" }],
   list_accounts: [{ id: "social-eval-1", platform: "instagram", connected: true }],
   get_best_times_to_post: { timezone: "Europe/Kyiv", windows: ["10:00", "18:00"] },
   get_account_authoring_inventory: {

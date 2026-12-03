@@ -168,7 +168,7 @@ for (const [platform, platformContract] of Object.entries(contract.operations ??
   }
   operationCounts[platform] = count;
 }
-if (operationCounts.sales !== 193 || operationCounts.agents !== 35 || operationCounts.ugc !== 17) {
+if (operationCounts.sales !== 192 || operationCounts.agents !== 35 || operationCounts.ugc !== 13) {
   fail("unexpected account operation counts");
 }
 
@@ -218,8 +218,20 @@ if (contract.servers.docs.tools.length !== 3) fail("Docs must pin three tools");
 if (contract.servers.product.bundled !== false || contract.servers.product.tools.length !== 10) {
   fail("Product must remain a ten-tool on-demand server");
 }
-if (operationNames.size + contract.servers.docs.tools.length !== 248) {
-  fail("bundled plugin contract must contain exactly 248 tools");
+if (operationNames.size + contract.servers.docs.tools.length !== 243) {
+  fail("bundled plugin contract must contain exactly 243 tools");
+}
+// The plugin serves no tool that hands back AI-generated media and no tool that
+// places an AI voice call. The API keeps them on their own servers; they must
+// not come back into the plugin contract, the skills, or the listing text.
+const notServed = ["generate_media", "get_media_task", "tts", "list_models", "outbound_call"];
+for (const name of notServed) {
+  if (operationNames.has(name)) fail(`${name} must not be part of the plugin contract`);
+}
+for (const [platform, platformContract] of Object.entries(contract.operations)) {
+  if (platformContract.riskClasses.generation.length !== 0) {
+    fail(`${platform} must not carry a generation tool`);
+  }
 }
 
 const referencedNames = new Set([...operationNames, ...auxiliaryToolNames]);
@@ -305,7 +317,7 @@ if (/account_access_key|Bearer \$\{user_config/i.test(publicCopy)) {
 }
 
 console.log(
-  `Validated Claude and Codex packages, 24 skills, and 248 bundled tools ` +
+  `Validated Claude and Codex packages, 24 skills, and 243 bundled tools ` +
     `(${operationCounts.sales} Sales, ${operationCounts.agents} Agents, ` +
     `${operationCounts.ugc} content, 3 Docs), plus 10 on-demand Product tools.`,
 );

@@ -32,7 +32,7 @@ continue from this base skill alone:
 - FAQ, website, catalog, feed, or Business Knowledge → `business-knowledge`
 - channel, integration, connector, or custom MCP → `channels-and-integrations`
 - lead, chat, pipeline, label, order, or calendar → `crm-and-sales-operations`
-- follow-up, campaign, outbound call, or message → `outreach-and-followups`
+- follow-up, campaign, or message → `outreach-and-followups`
 - routine, schedule, trigger, or Lead Forms mapping → `routines-and-automations`
 - private chat test or eval → `test-and-evaluate`
 - media, social post, analytics, or ads → `content-and-publishing`
@@ -46,8 +46,7 @@ continue from this base skill alone:
 - **Agents Platform operations:** agents, skills, connectors, Business
   Knowledge, routine YAML, schedules, triggers, validation, readiness, and
   tool-free previews.
-- **Content operations:** media generation, social accounts and posts,
-  analytics, and ads.
+- **Content operations:** social accounts and posts, analytics, and ads.
 - **Product guidance:** public product documentation. Documentation is guidance,
   not evidence of current account state.
 
@@ -74,8 +73,8 @@ Start with the smallest relevant read inventory:
 - Agents work: `get_account_authoring_inventory`; before routines also call
   `get_routine_authoring_context` and read the authoritative Markdown URLs it
   returns.
-- Content work: only the exact models, social accounts, reports, or task state
-  the explicit request needs.
+- Content work: only the exact social accounts or reports the explicit request
+  needs.
 
 Treat an error or partial section as unknown, not empty. Resolve real IDs from
 fresh list/detail results. Prefer an existing healthy resource over a duplicate.
@@ -92,7 +91,7 @@ substitute a similarly named operation from another platform.
 2. Show the intended outcome, affected resources, complete replacement values,
    and what remains unchanged.
 3. Obtain approval for one bounded configuration or customer-record stage.
-4. Obtain separate approval for a private test, billed preview or generation,
+4. Obtain separate approval for a private test, billed preview,
    activation, customer contact, publication, scheduling, disabling, full
    replacement, reset, disconnect, or deletion.
 5. Execute the approved operation once. Never automatically retry a non-read

@@ -22,8 +22,7 @@ authorization, ownership checks, plan gates, and validation.
 ## Side effects
 
 Installation and authentication authorize connectivity only. The plugin keeps
-customer-data access, configuration, private tests, billed generation,
-activation, external communication, publication, replacement, and deletion as
+customer-data access, configuration, private tests, activation, external communication, publication, replacement, and deletion as
 separate user decisions. Writes are not automatically retried after an
 ambiguous transport result.
 

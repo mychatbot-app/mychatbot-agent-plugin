@@ -62,7 +62,7 @@
   "operations": {
     "sales": {
       "server": "sales",
-      "catalogSize": 193,
+      "catalogSize": 192,
       "riskClasses": {
         "read": [
           "list_assistants", "get_assistant", "assistant_list_skills",
@@ -125,7 +125,7 @@
           "calendar_service_create", "chat_set_mode", "chat_bulk_return_to_ai"
         ],
         "external_action": [
-          "immediate_outreach_create", "outbound_call", "send_one_off_message", "schedule_message"
+          "immediate_outreach_create", "send_one_off_message", "schedule_message"
         ],
         "destructive": [
           "assistant_update_instructions", "assistant_update_skill", "assistant_delete_skill",
@@ -177,10 +177,10 @@
     },
     "ugc": {
       "server": "ugc",
-      "catalogSize": 17,
+      "catalogSize": 13,
       "riskClasses": {
         "read": [
-          "list_models", "get_media_task", "list_accounts", "get_post",
+          "list_accounts", "get_post",
           "get_post_analytics", "get_best_times_to_post", "get_daily_metrics",
           "get_content_decay", "get_posting_frequency", "get_post_timeline",
           "list_ad_accounts", "list_campaigns", "get_campaign_tree", "list_ads"
@@ -189,7 +189,7 @@
         "configuration": [],
         "customer_data_write": [],
         "test": [],
-        "generation": ["generate_media", "tts"],
+        "generation": [],
         "activation": [],
         "external_action": ["create_post"],
         "destructive": []

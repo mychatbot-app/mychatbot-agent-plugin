@@ -18,20 +18,16 @@ Changing a lead, note, task, attachment, or collected context requires a
 separate customer-data stage. Show the exact record and fields; never broaden a
 single-record request into a batch update.
 
-## Private tests and generation
+## Private tests
 
 Test chats do not contact customers, but starting or ending one changes the
 stored private test session. Confirm the target assistant and do not present a
 model reply as proof of production channel behavior.
 
-UGC generation can spend balance even when nothing is published. Preview the
-prompt, model, variants, and known cost or limit before generating. Poll the
-returned task instead of starting duplicates.
-
 ## Activation, spending, and external actions
 
 Connecting a channel, enabling order-taking, running a billed job, scheduling a
-routine, generating media, sending a message, starting a campaign, or publishing
+routine, sending a message, starting a campaign, or publishing
 content needs separate approval after a concrete preview. State audience,
 channel, timing, content, and known cost or limit. Do not combine configuration
 approval with launch approval.

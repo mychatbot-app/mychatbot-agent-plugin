@@ -72,8 +72,8 @@ Load `crm-and-sales-operations` for:
 Load `outreach-and-followups` for:
 
 `list_follow_ups`, `get_follow_up`, `immediate_outreach_preview_audience`, `follow_up_create`, `follow_up_update`, `follow_up_delete`.
-`immediate_outreach_create`, `immediate_outreach_update`, `immediate_outreach_update_status`, `outbound_call`, `send_one_off_message`, `schedule_message`.
-`assistant_attach_follow_up`, `assistant_detach_follow_up`.
+`immediate_outreach_create`, `immediate_outreach_update`, `immediate_outreach_update_status`, `send_one_off_message`, `schedule_message`, `assistant_attach_follow_up`.
+`assistant_detach_follow_up`.
 
 ## Routines And Automations
 
@@ -103,6 +103,6 @@ Load `test-and-evaluate` for:
 
 Load `content-and-publishing` for:
 
-`list_models`, `get_media_task`, `list_accounts`, `get_post`, `get_post_analytics`, `get_best_times_to_post`.
-`get_daily_metrics`, `get_content_decay`, `get_posting_frequency`, `get_post_timeline`, `list_ad_accounts`, `list_campaigns`.
-`get_campaign_tree`, `list_ads`, `generate_media`, `tts`, `create_post`.
+`list_accounts`, `get_post`, `get_post_analytics`, `get_best_times_to_post`, `get_daily_metrics`, `get_content_decay`.
+`get_posting_frequency`, `get_post_timeline`, `list_ad_accounts`, `list_campaigns`, `get_campaign_tree`, `list_ads`.
+`create_post`.

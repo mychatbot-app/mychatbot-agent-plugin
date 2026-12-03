@@ -48,12 +48,12 @@ test("both hosts use one API-owned OAuth MCP connection", () => {
 });
 
 test("complete composed catalogs are pinned without duplicates", () => {
-  assert.equal(sales.size, 193);
+  assert.equal(sales.size, 192);
   assert.equal(agents.size, 35);
-  assert.equal(ugc.size, 17);
+  assert.equal(ugc.size, 13);
   const accountTools = [...sales.keys(), ...agents.keys(), ...ugc.keys()];
-  assert.equal(new Set(accountTools).size, 245);
-  assert.equal(accountTools.length + contract.servers.docs.tools.length, 248);
+  assert.equal(new Set(accountTools).size, 240);
+  assert.equal(accountTools.length + contract.servers.docs.tools.length, 243);
   for (const platform of ["sales", "agents", "ugc", "docs"]) {
     assert.equal(contract.servers[platform].bundled, false);
     assert.equal(contract.servers[platform].composedBy, "plugin");
@@ -101,13 +101,18 @@ test("activation, external effects, generation, and destructive work stay distin
   for (const name of [
     "send_one_off_message",
     "schedule_message",
-    "outbound_call",
     "immediate_outreach_create",
   ]) {
     assert.equal(sales.get(name), "external_action", `${name} classification`);
   }
-  assert.equal(ugc.get("generate_media"), "generation");
-  assert.equal(ugc.get("tts"), "generation");
+  // The plugin carries no AI media generation tool and no calling tool.
+  for (const name of ["generate_media", "get_media_task", "tts", "list_models"]) {
+    assert.equal(ugc.has(name), false, `${name} must not be in the plugin contract`);
+  }
+  assert.equal(sales.has("outbound_call"), false, "outbound_call must not be in the plugin contract");
+  for (const platform of Object.values(contract.operations)) {
+    assert.deepEqual(platform.riskClasses.generation, []);
+  }
   assert.equal(ugc.get("create_post"), "external_action");
   for (const name of [
     "assistant_update_instructions",
@@ -271,7 +276,7 @@ test("Agents replacements, tests, activation, and cleanup retain exact classes",
 test("public packages include source, support, legal, and release metadata", () => {
   const claudeMarketplace = readJson(".claude-plugin/marketplace.json");
   const codexMarketplace = readJson(".agents/plugins/marketplace.json");
-  assert.equal(claudePlugin.version, "0.17.0");
+  assert.equal(claudePlugin.version, "0.17.1");
   assert.equal(codexPlugin.version, claudePlugin.version);
   assert.equal(claudePlugin.author.email, "support@mychatbot.app");
   assert.equal(claudePlugin.privacyPolicyUrl, "https://mychatbot.app/legal/privacy-policy");
