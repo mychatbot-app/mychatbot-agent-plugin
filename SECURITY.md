@@ -25,7 +25,3 @@ Installation and authentication authorize connectivity only. The plugin keeps
 customer-data access, configuration, private tests, activation, external communication, publication, replacement, and deletion as
 separate user decisions. Writes are not automatically retried after an
 ambiguous transport result.
-
-The Product MCP is not bundled because its per-catalog URL is itself a
-credential. Add it only through the selected catalog's human-controlled
-connection flow.

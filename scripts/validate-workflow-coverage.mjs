@@ -27,7 +27,6 @@ const allTools = new Set([
     Object.values(platform.riskClasses).flat(),
   ),
   ...contract.servers.docs.tools,
-  ...contract.servers.product.tools,
 ]);
 const owners = new Map();
 
@@ -57,9 +56,8 @@ const lines = [
   "# Operation map",
   "",
   "Use this index only to route an operation to the right workflow skill. The",
-  "live MCP description and input schema are authoritative. Product operations",
-  "require the separate on-demand Product MCP; all other operations use the",
-  "bundled MyChatBot connection.",
+  "live MCP description and input schema are authoritative. Every operation",
+  "uses the bundled MyChatBot connection.",
   "",
 ];
 for (const workflow of expectedWorkflows) {

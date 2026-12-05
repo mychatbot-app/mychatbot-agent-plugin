@@ -2,6 +2,15 @@
 
 All notable plugin changes are recorded here.
 
+## [0.17.3] - 2026-12-05
+
+### Removed
+
+- The plugin no longer mentions the per-catalog Product MCP. It uses one
+  connection, the bundled MyChatBot one, and its text, operation map, and
+  contract name no other server. Catalog work stays as it was: feeds, Product
+  YAML, Catalog reads, and Business Knowledge through the bundled tools.
+
 ## [0.17.2] - 2026-12-05
 
 ### Changed

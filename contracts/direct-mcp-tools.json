@@ -34,18 +34,6 @@
       "composedBy": "plugin",
       "risk": "read",
       "tools": ["get_docs_structure", "search_docs", "read_docs_page"]
-    },
-    "product": {
-      "urlTemplate": "https://product.mychatbot.app/mcp/{account_id}/{integration_id}/stream",
-      "authentication": "credential-bearing-url",
-      "bundled": false,
-      "risk": "read",
-      "tools": [
-        "semantic_product_search", "filter_category_products", "get_all_categories",
-        "get_product_details", "get_product_variants", "find_similar_products",
-        "get_category_attributes", "get_category_attribute_values",
-        "get_available_filters", "get_products_by_ids"
-      ]
     }
   },
   "mcpSafety": {

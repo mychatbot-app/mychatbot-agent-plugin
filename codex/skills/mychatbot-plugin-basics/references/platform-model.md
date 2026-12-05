@@ -33,15 +33,6 @@ Drafting and publication are separate stages: a drafted post is not
 automatically approved for a live account. Media generation is not part of the
 plugin; a post uses media the owner supplies.
 
-## Catalog-scoped Product MCP
-
-The Product MCP is a direct semantic-search capability for one selected catalog.
-Its URL is a credential and is intentionally not bundled by the account-wide
-plugin. Configure catalogs through Sales, attach them to Agents through Business
-Knowledge, and verify customer behavior through Sales test chats or evals. Use a
-catalog's explicit **Connect AI tools** flow only when direct semantic catalog
-queries are the task.
-
 ## Selection rule
 
 Choose based on who performs the work:

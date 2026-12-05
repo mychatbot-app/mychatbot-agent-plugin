@@ -60,17 +60,14 @@ test("complete composed catalogs are pinned without duplicates", () => {
   }
 });
 
-test("Docs is composed and catalog Product MCP stays on demand", () => {
+test("Docs is composed and no other server is listed", () => {
   assert.deepEqual(contract.servers.docs.tools, [
     "get_docs_structure",
     "search_docs",
     "read_docs_page",
   ]);
   assert.equal(contract.servers.docs.authentication, "public");
-  assert.equal(contract.servers.product.bundled, false);
-  assert.equal(contract.servers.product.authentication, "credential-bearing-url");
-  assert.equal(contract.servers.product.tools.length, 10);
-  assert.ok(contract.servers.product.tools.includes("semantic_product_search"));
+  assert.equal(contract.servers.product, undefined);
 });
 
 test("customer data stays distinct from ordinary reads and configuration", () => {
@@ -276,7 +273,7 @@ test("Agents replacements, tests, activation, and cleanup retain exact classes",
 test("public packages include source, support, legal, and release metadata", () => {
   const claudeMarketplace = readJson(".claude-plugin/marketplace.json");
   const codexMarketplace = readJson(".agents/plugins/marketplace.json");
-  assert.equal(claudePlugin.version, "0.17.2");
+  assert.equal(claudePlugin.version, "0.17.3");
   assert.equal(codexPlugin.version, claudePlugin.version);
   assert.equal(claudePlugin.author.email, "support@mychatbot.app");
   assert.equal(claudePlugin.privacyPolicyUrl, "https://mychatbot.app/legal/privacy-policy");
