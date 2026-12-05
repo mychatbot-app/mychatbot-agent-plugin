@@ -10,9 +10,8 @@ Initial hosts: Claude Code and Codex
 
 Publish a source-installable plugin that presents one API-owned MCP endpoint and
 guides agents through real MyChatBot implementation work. The endpoint composes
-the existing Sales, Agents, content, and Docs operations in-process. It does not
-proxy tool calls through the browser Claude connector or expose a reduced
-connector catalog.
+the existing Sales, Agents, content, and Docs operations in-process. Tool calls go
+directly to the API.
 
 The plugin solves both access and tool-use problems. A browser flow lets a user
 create or reconnect a MyChatBot account without copying credentials. Workflow
@@ -62,10 +61,7 @@ The bundled endpoint exposes:
 - 17 content operations;
 - 3 public Docs operations.
 
-The optional Product MCP has ten read-only search and catalog-inspection tools
-for one selected integration. Its URL contains account and integration
-identifiers and functions as a credential, so it remains an on-demand,
-separately connected server. Normal product work uses Sales catalog/feed
+Per-catalog product search is not part of the plugin. Normal product work uses Sales catalog/feed
 configuration and Agents Business Knowledge attachments.
 
 Runtime `tools/list` schemas and fresh account state are authoritative. The

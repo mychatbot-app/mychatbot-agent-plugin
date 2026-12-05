@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Intentional workflow ownership for every bundled MyChatBot operation and the on-demand Product MCP. Runtime descriptions and schemas remain authoritative.",
+  "description": "Intentional workflow ownership for every bundled MyChatBot operation. Runtime descriptions and schemas remain authoritative.",
   "workflows": {
     "mychatbot-plugin-basics": {
       "tools": ["get_docs_structure", "search_docs", "read_docs_page"]
@@ -45,11 +45,7 @@
         "update_product_yaml_items", "delete_product_yaml",
         "delete_product_feed_integration", "learn_website",
         "create_knowledge_source", "update_knowledge_source",
-        "delete_knowledge_source", "semantic_product_search",
-        "filter_category_products", "get_all_categories", "get_product_details",
-        "get_product_variants", "find_similar_products",
-        "get_category_attributes", "get_category_attribute_values",
-        "get_available_filters", "get_products_by_ids",
+        "delete_knowledge_source",
         "add_document_knowledge", "list_knowledge_sources",
         "refresh_knowledge_source", "test_knowledge_search"
       ]

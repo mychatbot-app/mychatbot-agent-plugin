@@ -29,13 +29,9 @@ their catalogs:
 - **UGC:** social publishing, analytics, and ads.
 - **Docs:** public, read-only MyChatBot documentation.
 
-The browser Claude connector is not used as an MCP tool gateway. Browser signup
-authorization creates or reconnects the MyChatBot account; authenticated tool
-traffic then goes directly to `api.mychatbot.app`.
-
-The catalog-scoped Product MCP remains on demand because each catalog has a
-different credential-bearing URL. The Business Knowledge skill explains when
-direct catalog search verification needs that additional read-only connection.
+Browser sign-in creates or reconnects the MyChatBot account. Tool traffic then
+goes directly to `api.mychatbot.app`. The plugin uses this one connection and
+asks for no other.
 
 ## Install from the public source marketplace
 

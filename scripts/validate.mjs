@@ -203,7 +203,7 @@ for (const name of openWorldReads) {
 }
 
 const auxiliaryToolNames = new Set();
-for (const serverName of ["docs", "product"]) {
+for (const serverName of ["docs"]) {
   const server = contract.servers[serverName];
   if (server.risk !== "read") fail(`${serverName} tools must be read-only`);
   for (const name of server.tools ?? []) {
@@ -215,8 +215,8 @@ for (const serverName of ["docs", "product"]) {
   }
 }
 if (contract.servers.docs.tools.length !== 3) fail("Docs must pin three tools");
-if (contract.servers.product.bundled !== false || contract.servers.product.tools.length !== 10) {
-  fail("Product must remain a ten-tool on-demand server");
+if (JSON.stringify(Object.keys(contract.servers)) !== JSON.stringify(["plugin", "sales", "agents", "ugc", "docs"])) {
+  fail("the contract must list only the bundled connection and the catalogs it composes");
 }
 if (operationNames.size + contract.servers.docs.tools.length !== 243) {
   fail("bundled plugin contract must contain exactly 243 tools");
@@ -319,5 +319,5 @@ if (/account_access_key|Bearer \$\{user_config/i.test(publicCopy)) {
 console.log(
   `Validated Claude and Codex packages, 24 skills, and 243 bundled tools ` +
     `(${operationCounts.sales} Sales, ${operationCounts.agents} Agents, ` +
-    `${operationCounts.ugc} content, 3 Docs), plus 10 on-demand Product tools.`,
+    `${operationCounts.ugc} content, 3 Docs).`,
 );
