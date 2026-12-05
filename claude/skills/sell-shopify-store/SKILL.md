@@ -143,7 +143,7 @@ Tell the owner:
 - Checkout links do not support subscriptions (selling plans).
 - With catalogs from two Shopify stores, a shopper who buys from both gets one
   checkout link per store and pays at each store separately.
-- Managing the store itself (products, inventory, orders) is Shopify's side
+- Managing the store itself (products, inventory, orders) is on the Shopify side
   and outside this plugin. MyChatBot builds the assistant that sells in chats.
 - Guide: https://docs.mychatbot.app/guides/shopify-store
 
