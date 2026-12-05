@@ -31,7 +31,7 @@ their catalogs:
 
 Browser sign-in creates or reconnects the MyChatBot account. Tool traffic then
 goes directly to `api.mychatbot.app`. The plugin uses this one connection and
-asks for no other.
+requires no other.
 
 ## Install from the public source marketplace
 

@@ -215,7 +215,12 @@ for (const serverName of ["docs"]) {
   }
 }
 if (contract.servers.docs.tools.length !== 3) fail("Docs must pin three tools");
-if (JSON.stringify(Object.keys(contract.servers)) !== JSON.stringify(["plugin", "sales", "agents", "ugc", "docs"])) {
+const expectedServers = ["plugin", "sales", "agents", "ugc", "docs"];
+const actualServers = Object.keys(contract.servers);
+if (
+  actualServers.length !== expectedServers.length ||
+  !expectedServers.every((name) => actualServers.includes(name))
+) {
   fail("the contract must list only the bundled connection and the catalogs it composes");
 }
 if (operationNames.size + contract.servers.docs.tools.length !== 243) {
