@@ -2,6 +2,16 @@
 
 All notable plugin changes are recorded here.
 
+## [0.17.2] - 2026-12-05
+
+### Changed
+
+- Custom MCP wording: the skills now say plainly that a Custom MCP server is
+  connected by the owner to a MyChatBot assistant or agent in the dashboard,
+  and is never added to Claude Code or Codex. The plugin declares one server,
+  the bundled MyChatBot connection.
+- The Shopify workflow no longer mentions other connectors.
+
 ## [0.17.1] - 2026-12-03
 
 ### Removed
