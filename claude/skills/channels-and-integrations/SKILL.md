@@ -121,6 +121,11 @@ show them with the new ones, and get configuration approval.
 
 ## Integrations by key or sign-in, and Custom MCP servers
 
+A Custom MCP server here is a tool source the owner connects to a MyChatBot
+assistant or agent in the MyChatBot dashboard. It serves that assistant's work.
+It is never added to Claude, and Claude never supplies, types, or installs
+its address.
+
 Credentials never pass through a tool or the chat: API keys, header values,
 passwords, and sign-ins are entered by the owner in the dashboard. Never ask for
 them. If the owner pastes one anyway, do not repeat it; send them to the
@@ -186,8 +191,8 @@ dashboard link instead.
   triggers and requires dependency review and exact disconnection approval.
 
 API-key connectors and authenticated custom MCP headers are app-only. Direct the
-user to **Agents → Connectors** for secret entry. Claude may help choose the URL,
-transport, display name, and expected tools, then inspect and probe the saved
+user to **Agents → Connectors** in the MyChatBot dashboard, where they enter the
+address and any secret themselves. Claude may then inspect and probe the saved
 connector without asking for header values.
 
 Finish with connected versus merely configured state, enabled agents, probe

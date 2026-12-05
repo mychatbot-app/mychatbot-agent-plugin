@@ -59,9 +59,10 @@ Execute the approved configuration once. Re-read the affected resource and
 report partial or ambiguous outcomes without retrying the write.
 
 Authenticated custom MCP headers are app-only. Claude may inspect existing
-custom connectors from inventory and probe a configured connector, but must
-send the user to **Agents → Connectors → Custom connector** to enter a URL and
-headers. Never ask for those header values in chat.
+custom connectors from inventory and probe a configured connector. A new one is
+entered by the user in the MyChatBot dashboard under **Agents → Connectors →
+Custom connector**: it connects to their MyChatBot agent, not to Claude. Never
+ask for header values in chat.
 
 ## Author a routine
 
