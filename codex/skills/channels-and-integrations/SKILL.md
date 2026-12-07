@@ -102,10 +102,32 @@ for Personal WhatsApp the stored sign-in state (`signed_in`, `logged_out` with
 its removal date, `never_scanned`, `being_removed`). Only Personal WhatsApp
 records why the platform switched a channel off (balance, or WhatsApp logged
 the number out); any other channel that is off reads as switched off by hand.
+It also lists each channel's recent send refusals (`recent_send_refusals`:
+replies a platform refused in the last 7 days, each with Meta's code where
+known and a `scope` of `channel` or `customer`), and reads `needs_attention`
+when the channel's last replies were all refused with nothing delivered after
+them. A refusal with `customer` scope (a closed 24-hour window, a number
+without WhatsApp) stops one customer, not the channel.
 It makes no live call to Meta, WhatsApp, or any other platform, so a stored
 state can lag a change made there: say so when it matters, and confirm a fix
 with a fresh read. Read it before `channel_toggle` or a reconnect link, and
 never present it as a live connection test.
+
+`channel_get_live_status` is the live check, for one WhatsApp, Instagram, or
+Messenger channel (`communication_channel` and `page_id`, optionally
+`assistant_id`), asked of Meta with the channel's own stored connection. For
+WhatsApp it returns whether Meta lets the number send now (`can_send_message`),
+every error Meta names for the number, its WhatsApp Business account, and the
+business (a payment-method problem shows there; read `payment`), the quality
+rating, and the messaging limit. For Instagram and Messenger it returns whether
+the page is subscribed to MyChatBot's app, the webhook fields missing, and who
+owns the most recent conversation (`another_app` means MyChatBot receives only
+standby events there). It also carries the recent send refusals. An answer is
+reused for 60 seconds and an account has a small budget of live checks: use it
+to confirm one channel or a fix made in Meta, not in a loop. When Meta cannot
+be asked, `meta.reachable` is false with a `note`; report that, and do not read
+it as a broken channel. Changing anything Meta reports happens in the owner's
+Meta account, never here.
 
 ## API actions and channel options
 

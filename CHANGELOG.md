@@ -2,6 +2,26 @@
 
 All notable plugin changes are recorded here.
 
+## [0.19.0] - 2026-12-07
+
+### Added
+
+- Ask Meta, live, how one WhatsApp, Instagram or Messenger channel stands:
+  `channel_get_live_status` (Sales, read, open world), with the channel's own
+  stored connection. WhatsApp: whether Meta lets the number send now and the
+  errors it names (a payment-method problem shows there), quality rating and
+  messaging limit. Instagram and Messenger: whether the page is subscribed to
+  MyChatBot's app and to which webhook fields, and whether another app owns the
+  latest conversation (then MyChatBot receives only standby events there). Also
+  the channel's recent send refusals. Answers are reused for 60 seconds.
+
+### Changed
+
+- `channel_get_health` also lists each channel's recent send refusals and
+  reads `needs_attention` when its last replies were all refused.
+- The channels skill (Claude and Codex) describes both.
+- Sales 193 -> 194, bundled 244 -> 245; operation maps regenerated.
+
 ## [0.18.0] - 2026-12-07
 
 ### Added
