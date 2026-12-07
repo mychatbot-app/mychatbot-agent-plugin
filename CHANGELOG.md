@@ -2,6 +2,28 @@
 
 All notable plugin changes are recorded here.
 
+## [0.18.0] - 2026-12-07
+
+### Added
+
+- Remove a Personal WhatsApp number from an assistant for good:
+  `channel_detach_personal_whatsapp` (Sales, destructive), as the Revoke button
+  on the dashboard's Personal WhatsApp card does. The number's WhatsApp session
+  is logged out and its connection deleted; conversations are kept. Without
+  `confirm: true` it only previews.
+
+### Changed
+
+- `set_channel_options` also sets the dashboard's other channel switches:
+  `skip_saved_contacts` (Personal WhatsApp, and a WhatsApp Business number that
+  is also on the WhatsApp Business app), `follower_check` (Instagram, TikTok),
+  and Instagram's blocked usernames (`blocked_usernames_add`,
+  `blocked_usernames_remove`). A `dry_run` without options reads them all.
+- `assistant_update_settings` also sets `whatsapp_interactive_replies`
+  (tappable options on WhatsApp Business).
+- The channels and sales-assistant skills (Claude and Codex) describe them.
+- Sales 192 -> 193, bundled 243 -> 244; operation maps regenerated.
+
 ## [0.17.3] - 2026-12-05
 
 ### Removed

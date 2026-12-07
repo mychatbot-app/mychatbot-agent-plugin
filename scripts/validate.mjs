@@ -168,7 +168,7 @@ for (const [platform, platformContract] of Object.entries(contract.operations ??
   }
   operationCounts[platform] = count;
 }
-if (operationCounts.sales !== 192 || operationCounts.agents !== 35 || operationCounts.ugc !== 13) {
+if (operationCounts.sales !== 193 || operationCounts.agents !== 35 || operationCounts.ugc !== 13) {
   fail("unexpected account operation counts");
 }
 
@@ -223,8 +223,8 @@ if (
 ) {
   fail("the contract must list only the bundled connection and the catalogs it composes");
 }
-if (operationNames.size + contract.servers.docs.tools.length !== 243) {
-  fail("bundled plugin contract must contain exactly 243 tools");
+if (operationNames.size + contract.servers.docs.tools.length !== 244) {
+  fail("bundled plugin contract must contain exactly 244 tools");
 }
 // The plugin serves no tool that hands back AI-generated media and no tool that
 // places an AI voice call. The API keeps them on their own servers; they must
@@ -322,7 +322,7 @@ if (/account_access_key|Bearer \$\{user_config/i.test(publicCopy)) {
 }
 
 console.log(
-  `Validated Claude and Codex packages, 24 skills, and 243 bundled tools ` +
+  `Validated Claude and Codex packages, 24 skills, and 244 bundled tools ` +
     `(${operationCounts.sales} Sales, ${operationCounts.agents} Agents, ` +
     `${operationCounts.ugc} content, 3 Docs).`,
 );
