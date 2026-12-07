@@ -44,13 +44,13 @@
       "get_post", "get_post_analytics", "get_best_times_to_post",
       "get_daily_metrics", "get_content_decay", "get_posting_frequency",
       "get_post_timeline", "list_ad_accounts", "list_campaigns",
-      "get_campaign_tree", "list_ads"
+      "get_campaign_tree", "list_ads", "channel_get_live_status"
     ]
   },
   "operations": {
     "sales": {
       "server": "sales",
-      "catalogSize": 193,
+      "catalogSize": 194,
       "riskClasses": {
         "read": [
           "list_assistants", "get_assistant", "assistant_list_skills",
@@ -71,7 +71,7 @@
           "list_managers", "list_lead_fields", "list_knowledge_sources", "test_knowledge_search",
           "assistant_get_model", "list_social_posts", "integration_setup_link",
           "integration_verify", "calendar_get_settings", "calendar_get_staff_hours",
-          "channel_get_health"
+          "channel_get_health", "channel_get_live_status"
         ],
         "customer_data_read": [
           "list_clients", "scan_clients", "get_client", "client_list_notes", "client_get_note",

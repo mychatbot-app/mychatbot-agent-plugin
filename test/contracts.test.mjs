@@ -48,12 +48,12 @@ test("both hosts use one API-owned OAuth MCP connection", () => {
 });
 
 test("complete composed catalogs are pinned without duplicates", () => {
-  assert.equal(sales.size, 193);
+  assert.equal(sales.size, 194);
   assert.equal(agents.size, 35);
   assert.equal(ugc.size, 13);
   const accountTools = [...sales.keys(), ...agents.keys(), ...ugc.keys()];
-  assert.equal(new Set(accountTools).size, 241);
-  assert.equal(accountTools.length + contract.servers.docs.tools.length, 244);
+  assert.equal(new Set(accountTools).size, 242);
+  assert.equal(accountTools.length + contract.servers.docs.tools.length, 245);
   for (const platform of ["sales", "agents", "ugc", "docs"]) {
     assert.equal(contract.servers[platform].bundled, false);
     assert.equal(contract.servers[platform].composedBy, "plugin");
@@ -87,7 +87,7 @@ test("customer data stays distinct from ordinary reads and configuration", () =>
     "get_post", "get_post_analytics", "get_best_times_to_post",
     "get_daily_metrics", "get_content_decay", "get_posting_frequency",
     "get_post_timeline", "list_ad_accounts", "list_campaigns",
-    "get_campaign_tree", "list_ads",
+    "get_campaign_tree", "list_ads", "channel_get_live_status",
   ]));
 });
 
@@ -255,7 +255,11 @@ test("a chat's mode, channel health and an assistant's pipeline keep their class
   assert.equal(sales.get("assistant_set_pipeline"), "configuration");
 });
 
-test("a Personal WhatsApp number's removal keeps its class", () => {
+test("a channel's live status and a Personal WhatsApp number's removal keep their classes", () => {
+  // A live read of Meta with the channel's own stored connection: read-only,
+  // open world.
+  assert.equal(sales.get("channel_get_live_status"), "read");
+  assert.ok(contract.mcpSafety.openWorldReads.includes("channel_get_live_status"));
   // Logs the number out and deletes its connection: only a new QR scan brings
   // it back.
   assert.equal(sales.get("channel_detach_personal_whatsapp"), "destructive");
@@ -279,7 +283,7 @@ test("Agents replacements, tests, activation, and cleanup retain exact classes",
 test("public packages include source, support, legal, and release metadata", () => {
   const claudeMarketplace = readJson(".claude-plugin/marketplace.json");
   const codexMarketplace = readJson(".agents/plugins/marketplace.json");
-  assert.equal(claudePlugin.version, "0.18.0");
+  assert.equal(claudePlugin.version, "0.19.0");
   assert.equal(codexPlugin.version, claudePlugin.version);
   assert.equal(claudePlugin.author.email, "support@mychatbot.app");
   assert.equal(claudePlugin.privacyPolicyUrl, "https://mychatbot.app/legal/privacy-policy");
