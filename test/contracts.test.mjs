@@ -48,12 +48,12 @@ test("both hosts use one API-owned OAuth MCP connection", () => {
 });
 
 test("complete composed catalogs are pinned without duplicates", () => {
-  assert.equal(sales.size, 192);
+  assert.equal(sales.size, 193);
   assert.equal(agents.size, 35);
   assert.equal(ugc.size, 13);
   const accountTools = [...sales.keys(), ...agents.keys(), ...ugc.keys()];
-  assert.equal(new Set(accountTools).size, 240);
-  assert.equal(accountTools.length + contract.servers.docs.tools.length, 243);
+  assert.equal(new Set(accountTools).size, 241);
+  assert.equal(accountTools.length + contract.servers.docs.tools.length, 244);
   for (const platform of ["sales", "agents", "ugc", "docs"]) {
     assert.equal(contract.servers[platform].bundled, false);
     assert.equal(contract.servers[platform].composedBy, "plugin");
@@ -255,6 +255,12 @@ test("a chat's mode, channel health and an assistant's pipeline keep their class
   assert.equal(sales.get("assistant_set_pipeline"), "configuration");
 });
 
+test("a Personal WhatsApp number's removal keeps its class", () => {
+  // Logs the number out and deletes its connection: only a new QR scan brings
+  // it back.
+  assert.equal(sales.get("channel_detach_personal_whatsapp"), "destructive");
+});
+
 test("Agents replacements, tests, activation, and cleanup retain exact classes", () => {
   assert.equal(agents.get("start_routine_dry_run"), "test");
   assert.equal(agents.get("set_routine_schedule_enabled"), "activation");
@@ -273,7 +279,7 @@ test("Agents replacements, tests, activation, and cleanup retain exact classes",
 test("public packages include source, support, legal, and release metadata", () => {
   const claudeMarketplace = readJson(".claude-plugin/marketplace.json");
   const codexMarketplace = readJson(".agents/plugins/marketplace.json");
-  assert.equal(claudePlugin.version, "0.17.3");
+  assert.equal(claudePlugin.version, "0.18.0");
   assert.equal(codexPlugin.version, claudePlugin.version);
   assert.equal(claudePlugin.author.email, "support@mychatbot.app");
   assert.equal(claudePlugin.privacyPolicyUrl, "https://mychatbot.app/legal/privacy-policy");

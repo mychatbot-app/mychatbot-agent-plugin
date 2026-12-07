@@ -50,7 +50,7 @@
   "operations": {
     "sales": {
       "server": "sales",
-      "catalogSize": 192,
+      "catalogSize": 193,
       "riskClasses": {
         "read": [
           "list_assistants", "get_assistant", "assistant_list_skills",
@@ -120,7 +120,7 @@
           "assistant_update_client_context_schema", "test_chat_start", "test_chat_end",
           "client_delete", "client_delete_note", "client_delete_task", "client_delete_attachment",
           "label_delete", "pipeline_delete", "funnel_status_delete", "channel_toggle",
-          "delete_channel", "delete_assistant", "follow_up_update", "follow_up_delete",
+          "delete_channel", "channel_detach_personal_whatsapp", "delete_assistant", "follow_up_update", "follow_up_delete",
           "immediate_outreach_update", "immediate_outreach_update_status",
           "update_faq_knowledge_base_entries",
           "delete_faq_knowledge_base", "update_product_yaml_items", "delete_product_yaml",

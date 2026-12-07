@@ -44,6 +44,16 @@ verify only non-secret channel metadata afterward.
 direction. Show the exact assistant,
 page/channel ID, current state, desired state, customer impact, and rollback.
 
+`channel_detach_personal_whatsapp` removes one Personal WhatsApp number from an
+assistant for good, as the dashboard's Revoke does: the number's WhatsApp
+session is logged out (MyChatBot's linked device disappears from the phone) and
+its connection deleted; the conversations stay. Using the number again needs a
+new connection and QR scan. Call it first without `confirm` for its no-change
+preview, show that with the alternative (`channel_toggle` off keeps the number
+linked and comes back with one switch), get exact destructive approval, then
+call it once with `confirm: true`. A refused removal keeps the connection:
+report it, never retry in a loop.
+
 `update_integration_trigger` can alter a live integration trigger and has no
 version guard. First call it with `confirm=false` to obtain the exact preview.
 Show the before/after state and customer-facing effect, obtain exact approval,
@@ -115,9 +125,18 @@ its server here (scheme, host, and port); moving it to another one is a
 dashboard change.
 
 `set_channel_options` sets one channel's reply delay (0-180 seconds) and
-reaction handling. `list_channels` does not show these values: call
-`set_channel_options` with `dry_run: true` to read the current ones (`before`),
-show them with the new ones, and get configuration approval.
+reaction handling, and the dashboard's other channel switches:
+`skip_saved_contacts` (Personal WhatsApp, or a WhatsApp Business number that is
+also on the WhatsApp Business app: the assistant answers only numbers not saved
+in the phone or the app), `follower_check` (Instagram, TikTok: the assistant
+can tell whether a customer follows the account), and Instagram's blocked
+usernames, changed by `blocked_usernames_add` and `blocked_usernames_remove`
+(the assistant never answers or messages them; their existing chats on the page
+move to spam, and taking a name off the list does not bring them back).
+`list_channels` does not show these values: call `set_channel_options` with
+`dry_run: true` and no option to read every option the channel has (`before`),
+show the current values with the new ones, and get configuration approval. Blocking usernames moves chats to spam:
+name the usernames and that effect in the approval.
 
 ## Integrations by key or sign-in, and Custom MCP servers
 
